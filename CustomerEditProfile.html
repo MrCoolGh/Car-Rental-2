@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Admin Dashboard | Korsat X Parmaga</title>
+    <script type="module" src="https://unpkg.com/ionicons@7.2.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.2.2/dist/ionicons/ionicons.js"></script>
+    <!-- ======= Styles ====== -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<!-- Place this just before </body> in your HTML file -->
+<div class="users-popup-overlay" id="users-popup-overlay">
+    <div class="users-popup-box">
+        <button class="users-popup-close" id="users-popup-close" aria-label="Close">&times;</button>
+        <div class="users-popup-title">Add New User</div>
+        <form class="users-popup-form" id="users-popup-form" autocomplete="off" enctype="multipart/form-data">
+            <div>
+                <label class="users-popup-label" for="user-name">Full Name</label>
+                <input class="users-popup-input" type="text" id="user-name" name="name" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-email">Email</label>
+                <input class="users-popup-input" type="email" id="user-email" name="email" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-phone">Phone</label>
+                <input class="users-popup-input" type="tel" id="user-phone" name="phone" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-password">Password</label>
+                <input class="users-popup-input" type="password" id="user-password" name="password" required autocomplete="new-password" />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-type">User Type</label>
+                <select class="users-popup-select" id="user-type" name="type" required>
+                    <option value="User">User</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-photo">Photo</label>
+                <input class="users-popup-input" type="file" id="user-photo" name="photo" accept="image/*" />
+            </div>
+            <button class="users-popup-submit" type="submit">Add User</button>
+        </form>
+    </div>
+</div>
+
+<!-- =============== Navigation ================ -->
+<div class="container">
+    <div class="navigation">
+        <ul>
+            <li>
+                <a href="" title="User-name">
+        <span class="icon">
+            <ion-icon name="person-outline"></ion-icon>
+        </span>
+                    <span class="title" style="font-size: 1.5em;">Patrick Dwamena</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="CustomerDashboard.html">
+                        <span class="icon">
+                            <ion-icon name="home-outline"></ion-icon>
+                        </span>
+                    <span class="title">Dashboard</span>
+                </a>
+            </li>
+
+
+
+            <!-- Changed: Help -> Bookings -->
+            <li class="#">
+                <a href="CustomerBookings.html">
+                        <span class="icon">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                        </span>
+                    <span class="title">Bookings</span>
+                </a>
+            </li>
+
+
+            <!-- Added: Edit Profile -->
+            <li class="active">
+                <a href="#">
+                        <span class="icon">
+                            <ion-icon name="create-outline"></ion-icon>
+                        </span>
+                    <span class="title">Edit Profile</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="login.html">
+                        <span class="icon">
+                            <ion-icon name="log-out-outline"></ion-icon>
+                        </span>
+                    <span class="title">Sign Out</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========================= Main ==================== -->
+    <div class="main">
+        <div class="topbar">
+            <div class="toggle">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+
+            <div class="user">
+                <img src="assets/imgs/customer01.jpg" alt="">
+            </div>
+        </div>
+
+
+        <div class="profileedit-container">
+            <!-- LEFT: Edit Profile -->
+            <div class="edit-profile-page-container">
+                <h2 class="edit-profile-title">
+                    <ion-icon name="person-circle-outline"></ion-icon>
+                    Edit Profile
+                </h2>
+                <form class="edit-profile-form" id="editProfileForm">
+                    <div class="edit-profile-avatar-group">
+                        <img src="assets/imgs/11.jpg" alt="Profile Picture" class="edit-profile-avatar" id="profileAvatarPreview">
+                        <label for="profileAvatar" class="edit-profile-avatar-btn">
+                            <ion-icon name="camera-outline"></ion-icon> Change Photo
+                            <input type="file" id="profileAvatar" accept="image/*" style="display:none;">
+                        </label>
+                    </div>
+                    <div class="edit-profile-fields">
+                        <div class="edit-profile-field">
+                            <label for="fullName">
+                                <ion-icon name="person-outline"></ion-icon>
+                                Full Name
+                            </label>
+                            <input type="text" id="fullName" value="John Doe" required>
+                        </div>
+                        <div class="edit-profile-field">
+                            <label for="email">
+                                <ion-icon name="mail-outline"></ion-icon>
+                                Email Address
+                            </label>
+                            <input type="email" id="email" value="johndoe@email.com" required>
+                        </div>
+                        <div class="edit-profile-field">
+                            <label for="phone">
+                                <ion-icon name="call-outline"></ion-icon>
+                                Phone Number
+                            </label>
+                            <input type="tel" id="phone" value="+1234567890" required>
+                        </div>
+                        <div class="edit-profile-field">
+                            <label for="gender">
+                                <ion-icon name="transgender-outline"></ion-icon>
+                                Gender
+                            </label>
+                            <select id="gender" required>
+                                <option value="male" selected>Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="edit-profile-field">
+                            <label for="dob">
+                                <ion-icon name="calendar-outline"></ion-icon>
+                                Date of Birth
+                            </label>
+                            <input type="date" id="dob" value="2000-01-01">
+                        </div>
+                        <div class="edit-profile-field">
+                            <label for="profileBio">
+                                <ion-icon name="document-text-outline"></ion-icon>
+                                About Me
+                            </label>
+                            <textarea id="profileBio" rows="3" placeholder="Tell us about yourself...">I love cars and exploring new places!</textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="edit-profile-save-btn">
+                        <ion-icon name="save-outline"></ion-icon> Save Changes
+                    </button>
+                    <div class="edit-profile-success-message" id="editProfileSuccessMessage"></div>
+                </form>
+            </div>
+
+            <!-- RIGHT: Actions Column -->
+            <div class="profileedit-actions-col">
+                <div class="change-password-container">
+                    <h3>
+                        <ion-icon name="key-outline"></ion-icon> Change Password
+                    </h3>
+                    <form class="change-password-form" id="changePasswordForm">
+                        <div class="change-password-field">
+                            <label for="currentPassword">
+                                <ion-icon name="lock-closed-outline"></ion-icon>
+                                Current Password
+                            </label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="currentPassword" required>
+                                <ion-icon name="eye-off-outline" class="toggle-password-visibility" data-target="currentPassword"></ion-icon>
+                            </div>
+                        </div>
+                        <div class="change-password-field">
+                            <label for="newPassword">
+                                <ion-icon name="lock-open-outline"></ion-icon>
+                                New Password
+                            </label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="newPassword" required>
+                                <ion-icon name="eye-off-outline" class="toggle-password-visibility" data-target="newPassword"></ion-icon>
+                            </div>
+                        </div>
+                        <div class="change-password-field">
+                            <label for="confirmPassword">
+                                <ion-icon name="lock-open-outline"></ion-icon>
+                                Confirm New Password
+                            </label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="confirmPassword" required>
+                                <ion-icon name="eye-off-outline" class="toggle-password-visibility" data-target="confirmPassword"></ion-icon>
+                            </div>
+                        </div>
+                        <button type="submit" class="change-password-btn">
+                            <ion-icon name="swap-horizontal-outline"></ion-icon> Update Password
+                        </button>
+                        <div class="change-password-success-message" id="changePasswordSuccessMessage"></div>
+                    </form>
+                </div>
+
+                <div class="delete-account-container">
+                    <h3>
+                        <ion-icon name="trash-outline"></ion-icon> Delete Account
+                    </h3>
+                    <p class="delete-warning">
+                        <ion-icon name="warning-outline"></ion-icon>
+                        This action is permanent. Type <b>DELETE</b> below to confirm.
+                    </p>
+                    <form id="deleteAccountForm">
+                        <textarea id="deleteConfirmInput" rows="1" placeholder="Type DELETE to confirm"></textarea>
+                        <button type="submit" class="delete-account-btn" disabled>
+                            <ion-icon name="trash-outline"></ion-icon> Delete My Account
+                        </button>
+                        <div class="delete-account-success-message" id="deleteAccountSuccessMessage"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+<!-- =========== Scripts =========  -->
+<script src="assets/js/main.js"></script>
+<script>// Profile picture preview
+document.getElementById('profileAvatar').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            document.getElementById('profileAvatarPreview').src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+// Save profile
+document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const msg = document.getElementById('editProfileSuccessMessage');
+    msg.textContent = "Profile updated successfully!";
+    msg.classList.add('show');
+    setTimeout(() => {
+        msg.classList.remove('show');
+    }, 2100);
+});
+
+// Password show/hide
+document.querySelectorAll('.toggle-password-visibility').forEach(function(icon) {
+    icon.addEventListener('click', function() {
+        const input = document.getElementById(icon.getAttribute('data-target'));
+        if (input.type === "password") {
+            input.type = "text";
+            icon.setAttribute('name', 'eye-outline');
+        } else {
+            input.type = "password";
+            icon.setAttribute('name', 'eye-off-outline');
+        }
+    });
+});
+
+// Change password
+document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    // You can add real validation here!
+    const msg = document.getElementById('changePasswordSuccessMessage');
+    msg.textContent = "Password updated successfully!";
+    msg.classList.add('show');
+    setTimeout(() => {
+        msg.classList.remove('show');
+        // document.getElementById('changePasswordForm').reset(); // Optionally reset fields
+    }, 2100);
+});
+
+// Enable/disable delete button
+document.getElementById('deleteConfirmInput').addEventListener('input', function() {
+    const btn = document.querySelector('.delete-account-btn');
+    btn.disabled = !(this.value.trim() === "DELETE");
+});
+
+// Delete account
+document.getElementById('deleteAccountForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (document.getElementById('deleteConfirmInput').value.trim() === "DELETE") {
+        // Simulate delete
+        const msg = document.getElementById('deleteAccountSuccessMessage');
+        msg.textContent = "Your account has been deleted.";
+        msg.classList.add('show');
+        setTimeout(() => {
+            msg.classList.remove('show');
+            // Optionally redirect or hide profile after deletion
+        }, 2200);
+    }
+});</script>
+
+
+<!-- ====== ionicons ======= -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

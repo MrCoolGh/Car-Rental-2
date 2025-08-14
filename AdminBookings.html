@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Admin Dashboard | Korsat X Parmaga</title>
+    <!-- ======= Styles ====== -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<!-- Place this just before </body> in your HTML file -->
+<div class="users-popup-overlay" id="users-popup-overlay">
+    <div class="users-popup-box">
+        <button class="users-popup-close" id="users-popup-close" aria-label="Close">&times;</button>
+        <div class="users-popup-title">Add New User</div>
+        <form class="users-popup-form" id="users-popup-form" autocomplete="off" enctype="multipart/form-data">
+            <div>
+                <label class="users-popup-label" for="user-name">Full Name</label>
+                <input class="users-popup-input" type="text" id="user-name" name="name" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-email">Email</label>
+                <input class="users-popup-input" type="email" id="user-email" name="email" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-phone">Phone</label>
+                <input class="users-popup-input" type="tel" id="user-phone" name="phone" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-password">Password</label>
+                <input class="users-popup-input" type="password" id="user-password" name="password" required autocomplete="new-password" />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-type">User Type</label>
+                <select class="users-popup-select" id="user-type" name="type" required>
+                    <option value="User">User</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-photo">Photo</label>
+                <input class="users-popup-input" type="file" id="user-photo" name="photo" accept="image/*" />
+            </div>
+            <button class="users-popup-submit" type="submit">Add User</button>
+        </form>
+    </div>
+</div>
+
+<!-- =============== Navigation ================ -->
+<div class="container">
+    <div class="navigation">
+        <ul>
+            <li>
+                <a href="" title="User-name">
+        <span class="icon">
+            <ion-icon name="person-outline"></ion-icon>
+        </span>
+                    <span class="title" style="font-size: 1.5em;">Patrick Dwamena</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="AdminDashboard.html">
+                        <span class="icon">
+                            <ion-icon name="home-outline"></ion-icon>
+                        </span>
+                    <span class="title">Dashboard</span>
+                </a>
+            </li>
+
+
+
+
+            <!-- Changed: Help -> Bookings -->
+            <li class="active">
+                <a href="AdminBookings.html">
+                        <span class="icon">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                        </span>
+                    <span class="title">Bookings</span>
+                </a>
+            </li>
+
+
+
+            <li >
+                <a href="customers.html">
+                        <span class="icon">
+                            <ion-icon name="people-outline"></ion-icon>
+                        </span>
+                    <span class="title">Manage Users</span>
+                </a>
+            </li>
+
+            <!-- Changed: Password -> Manage Cars -->
+            <li>
+                <a href="ManageCars.html">
+                        <span class="icon">
+                            <ion-icon name="construct-outline"></ion-icon>
+                        </span>
+                    <span class="title">Manage Cars</span>
+                </a>
+            </li>
+
+            <!-- Added: Edit Profile -->
+            <li>
+                <a href="AdminEditProfile.html">
+                        <span class="icon">
+                            <ion-icon name="create-outline"></ion-icon>
+                        </span>
+                    <span class="title">Edit Profile</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="login.html">
+                        <span class="icon">
+                            <ion-icon name="log-out-outline"></ion-icon>
+                        </span>
+                    <span class="title">Sign Out</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========================= Main ==================== -->
+    <div class="main">
+        <div class="topbar">
+            <div class="toggle">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+
+
+            <div class="user">
+                <img src="assets/imgs/customer01.jpg" alt="">
+            </div>
+        </div>
+
+
+
+        <!-- ================ BOOKINGS ================= -->
+        <div class="admin-booking-section">
+            <h2 class="admin-booking-title">Bookings</h2>
+            <div class="admin-booking-list">
+
+                <!-- Booking Card Example Start -->
+                <div class="admin-booking-card">
+                    <div class="admin-booking-car-header">
+                        <div class="admin-booking-car-name">
+                            <ion-icon name="car-sport-outline"></ion-icon>
+                            Toyota Camry 2022
+                        </div>
+                        <div class="admin-booking-car-amount">
+                            <ion-icon name="cash-outline"></ion-icon>
+                            GH₵ 55/day
+                        </div>
+                    </div>
+                    <div class="admin-booking-main-info">
+                        <div class="admin-booking-car-image">
+                            <img src="assets/imgs/customer02.jpg" alt="Toyota Camry 2022" />
+                        </div>
+                        <div class="admin-booking-customer">
+                            <ion-icon name="person-circle-outline"></ion-icon>
+                            <span>Jane Doe</span>
+                            <ion-icon name="call-outline" class="ml8"></ion-icon>
+                            <span>+1234567890</span>
+                        </div>
+                        <div class="admin-booking-times">
+                            <div class="admin-booking-pickup">
+                                <ion-icon name="time-outline"></ion-icon>
+                                <span>Pick up: 12 Jul 2025, 09:00 AM</span>
+                            </div>
+                            <div class="admin-booking-dropoff">
+                                <ion-icon name="time-outline"></ion-icon>
+                                <span>Drop off: 14 Jul 2025, 07:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="admin-booking-locations">
+                            <ion-icon name="location-outline"></ion-icon>
+                            <span>Pick up: Accra Mall, Accra</span>
+                        </div>
+                    </div>
+                    <div class="admin-booking-car-details">
+                        <div><ion-icon name="people-outline"></ion-icon> 5 People</div>
+                        <div><ion-icon name="speedometer-outline"></ion-icon> 32,000 km</div>
+                        <div><ion-icon name="calendar-outline"></ion-icon> 2022</div>
+                        <div><ion-icon name="flash-outline"></ion-icon> Petrol</div>
+                        <div><ion-icon name="swap-horizontal-outline"></ion-icon> Automatic</div>
+                    </div>
+                    <div class="admin-booking-notes">
+                        <label><ion-icon name="document-text-outline"></ion-icon> Customer Note:</label>
+                        <textarea readonly class="admin-booking-note-text">Please call before pickup, I may be late.</textarea>
+                    </div>
+                    <div class="admin-leave-note">
+                        <label><ion-icon name="chatbubbles-outline"></ion-icon> Admin Note to Customer:</label>
+                        <textarea class="admin-leave-note-textarea" placeholder="Type your message to the customer..."></textarea>
+                    </div>
+                    <div class="admin-booking-actions">
+                        <button class="booking-approve-btn">
+                            <ion-icon name="checkmark-circle-outline"></ion-icon> Approve
+                        </button>
+                        <button class="booking-cancel-btn">
+                            <ion-icon name="close-circle-outline"></ion-icon> Cancel
+                        </button>
+                        <button class="booking-delete-btn" style="display:none;">
+                            <ion-icon name="trash-outline"></ion-icon> Delete
+                        </button>
+                    </div>
+                    <div class="admin-action-message"></div>
+                </div>
+
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+<!-- =========== Scripts =========  -->
+<script src="assets/js/main.js"></script>
+<script>document.querySelectorAll('.admin-booking-card').forEach(function(card) {
+    const approveBtn = card.querySelector('.booking-approve-btn');
+    const cancelBtn = card.querySelector('.booking-cancel-btn');
+    const deleteBtn = card.querySelector('.booking-delete-btn');
+    const adminNote = card.querySelector('.admin-leave-note-textarea');
+    const messageDiv = card.querySelector('.admin-action-message');
+
+    approveBtn.addEventListener('click', function() {
+        // Optionally, get the adminNote.value here to send to backend
+        approveBtn.disabled = true;
+        cancelBtn.disabled = false;
+        approveBtn.classList.add('booking-action-disabled');
+        cancelBtn.classList.remove('booking-action-disabled');
+        messageDiv.textContent = "Approved successfully!";
+        messageDiv.className = "admin-action-message approved";
+        deleteBtn.style.display = "inline-flex";
+        setTimeout(() => {
+            messageDiv.classList.add('visible');
+        }, 20);
+    });
+
+    cancelBtn.addEventListener('click', function() {
+        // Optionally, get the adminNote.value here to send to backend
+        cancelBtn.disabled = true;
+        approveBtn.disabled = false;
+        cancelBtn.classList.add('booking-action-disabled');
+        approveBtn.classList.remove('booking-action-disabled');
+        messageDiv.textContent = "Canceled successfully!";
+        messageDiv.className = "admin-action-message canceled";
+        deleteBtn.style.display = "inline-flex";
+        setTimeout(() => {
+            messageDiv.classList.add('visible');
+        }, 20);
+    });
+
+    deleteBtn.addEventListener('click', function() {
+        // Remove the booking card from DOM
+        card.remove();
+    });
+});</script>
+
+<!-- ====== ionicons ======= -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

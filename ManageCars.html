@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Admin Dashboard | Korsat X Parmaga</title>
+    <!-- ======= Styles ====== -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.2.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.2.2/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+
+<!-- Place this just before </body> in your HTML file -->
+<div class="users-popup-overlay" id="users-popup-overlay">
+    <div class="users-popup-box">
+        <button class="users-popup-close" id="users-popup-close" aria-label="Close">&times;</button>
+        <div class="users-popup-title">Add New User</div>
+        <form class="users-popup-form" id="users-popup-form" autocomplete="off" enctype="multipart/form-data">
+            <div>
+                <label class="users-popup-label" for="user-name">Full Name</label>
+                <input class="users-popup-input" type="text" id="user-name" name="name" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-email">Email</label>
+                <input class="users-popup-input" type="email" id="user-email" name="email" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-phone">Phone</label>
+                <input class="users-popup-input" type="tel" id="user-phone" name="phone" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-password">Password</label>
+                <input class="users-popup-input" type="password" id="user-password" name="password" required autocomplete="new-password" />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-type">User Type</label>
+                <select class="users-popup-select" id="user-type" name="type" required>
+                    <option value="User">User</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-photo">Photo</label>
+                <input class="users-popup-input" type="file" id="user-photo" name="photo" accept="image/*" />
+            </div>
+            <button class="users-popup-submit" type="submit">Add User</button>
+        </form>
+    </div>
+</div>
+
+<!-- =============== Navigation ================ -->
+<div class="container">
+    <div class="navigation">
+        <ul>
+            <li>
+                <a href="" title="User-name">
+        <span class="icon">
+            <ion-icon name="person-outline"></ion-icon>
+        </span>
+                    <span class="title" style="font-size: 1.5em;">Patrick Dwamena</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="AdminDashboard.html">
+                        <span class="icon">
+                            <ion-icon name="home-outline"></ion-icon>
+                        </span>
+                    <span class="title">Dashboard</span>
+                </a>
+            </li>
+
+
+
+            <!-- Changed: Help -> Bookings -->
+            <li >
+                <a href="AdminBookings.html">
+                        <span class="icon">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                        </span>
+                    <span class="title">Bookings</span>
+                </a>
+            </li>
+
+            <li >
+                <a href="customers.html">
+                        <span class="icon">
+                            <ion-icon name="people-outline"></ion-icon>
+                        </span>
+                    <span class="title">Manage Users</span>
+                </a>
+            </li>
+            <!-- Changed: Password -> Manage Cars -->
+            <li class="active">
+                <a href="ManageCars.html">
+                        <span class="icon">
+                            <ion-icon name="construct-outline"></ion-icon>
+                        </span>
+                    <span class="title">Manage Cars</span>
+                </a>
+            </li>
+
+            <!-- Added: Edit Profile -->
+            <li>
+                <a href="AdminEditProfile.html">
+                        <span class="icon">
+                            <ion-icon name="create-outline"></ion-icon>
+                        </span>
+                    <span class="title">Edit Profile</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="login.html">
+                        <span class="icon">
+                            <ion-icon name="log-out-outline"></ion-icon>
+                        </span>
+                    <span class="title">Sign Out</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========================= Main ==================== -->
+    <div class="main">
+        <div class="topbar">
+            <div class="toggle">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+
+
+            <div class="user">
+                <img src="assets/imgs/customer01.jpg" alt="">
+            </div>
+        </div>
+
+
+
+        <!-- ================ MANAGE CARS ================= -->
+        <div class="manage-cars-container">
+            <div class="manage-cars-header">
+                <h2>
+                    <ion-icon name="car-sport-outline"></ion-icon>
+                    Manage Cars
+                </h2>
+                <button class="add-car-btn" onclick="openCarPopup('add')">
+                    <ion-icon name="add-circle-outline"></ion-icon> Add New Car
+                </button>
+            </div>
+            <div class="car-list" id="carList">
+                <!-- Example car card (repeat for cars dynamically) -->
+                <div class="car-card">
+                    <div class="car-main-row">
+                        <div class="car-main-img">
+                            <img src="assets/imgs/camry_2022.jpg" alt="Toyota Camry 2022">
+                        </div>
+                        <div class="car-info">
+                            <h3>
+                                <ion-icon name="car-sport-outline"></ion-icon> Toyota Camry 2022
+                            </h3>
+                            <div class="car-meta">
+                                <span title="People"><ion-icon name="people-outline"></ion-icon> 5</span>
+                                <span title="Transmission"><ion-icon name="swap-horizontal-outline"></ion-icon> Automatic</span>
+                                <span title="Fuel"><ion-icon name="flash-outline"></ion-icon> Petrol</span>
+                                <span title="Year"><ion-icon name="calendar-outline"></ion-icon> 2022</span>
+                                <span title="Mileage"><ion-icon name="speedometer-outline"></ion-icon> 32,000 km</span>
+                                <span title="Price"><ion-icon name="cash-outline"></ion-icon> $55/day</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="car-desc-row">
+                        <ion-icon name="document-text-outline"></ion-icon>
+                        <div class="car-desc">
+                            Comfortable, fuel-efficient sedan ideal for city and highway travel.
+                        </div>
+                    </div>
+                    <div class="car-actions">
+                        <button class="edit-car-btn" onclick="openCarPopup('edit', this)">
+                            <ion-icon name="create-outline"></ion-icon> Edit
+                        </button>
+                        <button class="delete-car-btn" onclick="deleteCar(this)">
+                            <ion-icon name="trash-outline"></ion-icon> Delete
+                        </button>
+                    </div>
+                </div>
+                <!-- Repeat .car-card for each car -->
+            </div>
+        </div>
+
+        <!-- Car Add/Edit Popup -->
+        <div class="car-popup-overlay" id="carPopupOverlay">
+            <div class="car-popup-box">
+                <button class="car-popup-close" onclick="closeCarPopup()">&times;</button>
+                <div class="car-popup-title" id="carPopupTitle">Add New Car</div>
+                <form class="car-popup-form" id="carPopupForm">
+                    <div class="car-popup-field">
+                        <label>
+                            <ion-icon name="image-outline"></ion-icon> Main Photo
+                        </label>
+                        <input type="file" id="carMainPhoto" accept="image/*">
+                        <div class="car-preview" id="carMainPhotoPreview"></div>
+                    </div>
+                    <div class="car-popup-field">
+                        <label>
+                            <ion-icon name="images-outline"></ion-icon> Gallery Photos (6)
+                        </label>
+                        <input type="file" id="carGalleryPhotos" accept="image/*" multiple>
+                        <div class="car-gallery-preview" id="carGalleryPreview"></div>
+                    </div>
+                    <div class="car-popup-field">
+                        <label>
+                            <ion-icon name="car-sport-outline"></ion-icon> Car Name
+                        </label>
+                        <input type="text" id="carName" required>
+                    </div>
+                    <div class="car-popup-field">
+                        <label>
+                            <ion-icon name="people-outline"></ion-icon> Number of People
+                        </label>
+                        <input type="number" id="carPeople" min="1" max="50" required>
+                    </div>
+                    <div class="car-popup-field">
+                        <label>
+                            <ion-icon name="swap-horizontal-outline"></ion-icon> Transmission
+                        </label>
+                        <select id="carTransmission" required>
+                            <option value="Automatic">Automatic</option>
+                            <option value="Manual">Manual</option>
+                        </select>
+                    </div>
+                    <div class="car-popup-field">
+                        <label>
+                            <ion-icon name="flash-outline"></ion-icon> Fuel Type
+                        </label>
+                        <select id="carFuel" required>
+                            <option value="Petrol">Petrol</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="Electric">Electric</option>
+                        </select>
+                    </div>
+                    <div class="car-popup-field">
+                        <label>
+                            <ion-icon name="calendar-outline"></ion-icon> Car Year
+                        </label>
+                        <input type="number" id="carYear" min="1970" max="2050" required>
+                    </div>
+                    <div class="car-popup-field">
+                        <label>
+                            <ion-icon name="speedometer-outline"></ion-icon> Car Mileage (km)
+                        </label>
+                        <input type="number" id="carMileage" min="0" max="1000000" required>
+                    </div>
+                    <div class="car-popup-field">
+                        <label>
+                            <ion-icon name="cash-outline"></ion-icon> Price Per Day ($)
+                        </label>
+                        <input type="number" id="carPrice" min="0" max="10000" step="1" required>
+                    </div>
+                    <div class="car-popup-field">
+                        <label>
+                            <ion-icon name="document-text-outline"></ion-icon> Description
+                        </label>
+                        <textarea id="carDesc" rows="2" required></textarea>
+                    </div>
+                    <button type="submit" class="car-save-btn">
+                        <ion-icon name="save-outline"></ion-icon> Save
+                    </button>
+                    <div class="car-popup-success" id="carPopupSuccess"></div>
+                </form>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+
+
+
+
+<!-- =========== Scripts =========  -->
+<script src="assets/js/main.js"></script>
+<script>let editCarElement = null;
+
+function openCarPopup(mode, btn) {
+    // Reset form and previews
+    const overlay = document.getElementById('carPopupOverlay');
+    const form = document.getElementById('carPopupForm');
+    form.reset();
+    document.getElementById('carMainPhotoPreview').innerHTML = '';
+    document.getElementById('carGalleryPreview').innerHTML = '';
+    document.getElementById('carPopupSuccess').classList.remove('show');
+    editCarElement = null;
+
+    if (mode === 'edit' && btn) {
+        // Prefill with car data from card
+        editCarElement = btn.closest('.car-card');
+        document.getElementById('carPopupTitle').textContent = 'Edit Car';
+        const img = editCarElement.querySelector('.car-main-img img').src;
+        const name = editCarElement.querySelector('.car-info h3').innerText.replace(/^[^\s]+\s/, "");
+        const meta = editCarElement.querySelectorAll('.car-meta span');
+        const people = meta[0].innerText.match(/\d+/)[0];
+        const transmission = meta[1].innerText.includes('Auto') ? 'Automatic' : 'Manual';
+        const fuel = meta[2].innerText.trim();
+        const year = meta[3].innerText.match(/\d{4}/) ? meta[3].innerText.match(/\d{4}/)[0] : '';
+        const mileage = meta[4].innerText.replace(/[^0-9]/g, '');
+        const price = meta[5].innerText.replace(/[^0-9]/g, '');
+        const desc = editCarElement.querySelector('.car-desc').innerText.replace(/^.*?\n?/, "");
+        document.getElementById('carName').value = name;
+        document.getElementById('carPeople').value = people;
+        document.getElementById('carTransmission').value = transmission;
+        document.getElementById('carFuel').value = fuel;
+        document.getElementById('carYear').value = year;
+        document.getElementById('carMileage').value = mileage;
+        document.getElementById('carPrice').value = price;
+        document.getElementById('carDesc').value = desc;
+        document.getElementById('carMainPhotoPreview').innerHTML = `<img src="${img}">`;
+        // Gallery photos demo: not loaded in demo. Real app loads images.
+    } else {
+        document.getElementById('carPopupTitle').textContent = 'Add New Car';
+    }
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCarPopup() {
+    document.getElementById('carPopupOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+    editCarElement = null;
+}
+
+// Preview for main photo
+document.getElementById('carMainPhoto').addEventListener('change', function(e) {
+    const preview = document.getElementById('carMainPhotoPreview');
+    preview.innerHTML = '';
+    if (this.files[0]) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+            preview.innerHTML = `<img src="${ev.target.result}">`;
+        };
+        reader.readAsDataURL(this.files[0]);
+    }
+});
+
+// Preview for gallery photos
+document.getElementById('carGalleryPhotos').addEventListener('change', function(e) {
+    const preview = document.getElementById('carGalleryPreview');
+    preview.innerHTML = '';
+    Array.from(this.files).slice(0, 6).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+            const img = document.createElement('img');
+            img.src = ev.target.result;
+            preview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+    });
+});
+
+// Handle car add/edit submit
+document.getElementById('carPopupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('carName').value;
+    const people = document.getElementById('carPeople').value;
+    const transmission = document.getElementById('carTransmission').value;
+    const fuel = document.getElementById('carFuel').value;
+    const year = document.getElementById('carYear').value;
+    const mileage = document.getElementById('carMileage').value;
+    const price = document.getElementById('carPrice').value;
+    const desc = document.getElementById('carDesc').value;
+    const mainPhoto = document.getElementById('carMainPhotoPreview').querySelector('img')?.src || "assets/imgs/default.jpg";
+
+    if (editCarElement) {
+        // Update card
+        editCarElement.querySelector('.car-info h3').innerHTML = `<ion-icon name="car-sport-outline"></ion-icon> ${name}`;
+        const meta = editCarElement.querySelectorAll('.car-meta span');
+        meta[0].innerHTML = `<ion-icon name="people-outline"></ion-icon> ${people}`;
+        meta[1].innerHTML = `<ion-icon name="swap-horizontal-outline"></ion-icon> ${transmission}`;
+        meta[2].innerHTML = `<ion-icon name="flash-outline"></ion-icon> ${fuel}`;
+        meta[3].innerHTML = `<ion-icon name="calendar-outline"></ion-icon> ${year}`;
+        meta[4].innerHTML = `<ion-icon name="speedometer-outline"></ion-icon> ${mileage} km`;
+        meta[5].innerHTML = `<ion-icon name="cash-outline"></ion-icon> $${price}/day`;
+        editCarElement.querySelector('.car-main-img img').src = mainPhoto;
+        editCarElement.querySelector('.car-desc').innerHTML = `<ion-icon name="document-text-outline"></ion-icon> ${desc}`;
+    } else {
+        // Add new card (demo: no gallery or file upload persistence)
+        const card = document.createElement('div');
+        card.className = 'car-card';
+        card.innerHTML = `
+      <div class="car-main-img">
+        <img src="${mainPhoto}" alt="${name}">
+      </div>
+      <div class="car-info">
+        <h3><ion-icon name="car-sport-outline"></ion-icon> ${name}</h3>
+        <div class="car-meta">
+          <span title="People"><ion-icon name="people-outline"></ion-icon> ${people}</span>
+          <span title="Transmission"><ion-icon name="swap-horizontal-outline"></ion-icon> ${transmission}</span>
+          <span title="Fuel"><ion-icon name="flash-outline"></ion-icon> ${fuel}</span>
+          <span title="Year"><ion-icon name="calendar-outline"></ion-icon> ${year}</span>
+          <span title="Mileage"><ion-icon name="speedometer-outline"></ion-icon> ${mileage} km</span>
+          <span title="Price"><ion-icon name="cash-outline"></ion-icon> $${price}/day</span>
+        </div>
+        <div class="car-desc">
+          <ion-icon name="document-text-outline"></ion-icon>
+          ${desc}
+        </div>
+      </div>
+      <div class="car-actions">
+        <button class="edit-car-btn" onclick="openCarPopup('edit', this)">
+          <ion-icon name="create-outline"></ion-icon> Edit
+        </button>
+        <button class="delete-car-btn" onclick="deleteCar(this)">
+          <ion-icon name="trash-outline"></ion-icon> Delete
+        </button>
+      </div>
+    `;
+        document.getElementById('carList').appendChild(card);
+    }
+
+    // Show success
+    const msg = document.getElementById('carPopupSuccess');
+    msg.textContent = "Car saved successfully!";
+    msg.classList.add('show');
+    setTimeout(() => {
+        msg.classList.remove('show');
+        closeCarPopup();
+    }, 1200);
+});
+
+// Delete car
+function deleteCar(btn) {
+    if (confirm("Are you sure you want to delete this car?")) {
+        btn.closest('.car-card').remove();
+    }
+}</script>
+
+
+<!-- ====== ionicons ======= -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

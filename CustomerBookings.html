@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="https://unpkg.com/ionicons@7.2.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.2.2/dist/ionicons/ionicons.js"></script>
+    <title>Responsive Admin Dashboard | Korsat X Parmaga</title>
+    <!-- ======= Styles ====== -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<!-- Place this just before </body> in your HTML file -->
+<div class="users-popup-overlay" id="users-popup-overlay">
+    <div class="users-popup-box">
+        <button class="users-popup-close" id="users-popup-close" aria-label="Close">&times;</button>
+        <div class="users-popup-title">Add New User</div>
+        <form class="users-popup-form" id="users-popup-form" autocomplete="off" enctype="multipart/form-data">
+            <div>
+                <label class="users-popup-label" for="user-name">Full Name</label>
+                <input class="users-popup-input" type="text" id="user-name" name="name" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-email">Email</label>
+                <input class="users-popup-input" type="email" id="user-email" name="email" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-phone">Phone</label>
+                <input class="users-popup-input" type="tel" id="user-phone" name="phone" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-password">Password</label>
+                <input class="users-popup-input" type="password" id="user-password" name="password" required autocomplete="new-password" />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-type">User Type</label>
+                <select class="users-popup-select" id="user-type" name="type" required>
+                    <option value="User">User</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-photo">Photo</label>
+                <input class="users-popup-input" type="file" id="user-photo" name="photo" accept="image/*" />
+            </div>
+            <button class="users-popup-submit" type="submit">Add User</button>
+        </form>
+    </div>
+</div>
+
+<!-- =============== Navigation ================ -->
+<div class="container">
+    <div class="navigation">
+        <ul>
+            <li>
+                <a href="#">
+                        <span class="icon">
+                    <ion-icon name="person-circle-outline"></ion-icon>
+                     </span>
+                    <span class="title" style="font-size: 1.5em;">Name Here</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="CustomerDashboard.html">
+                        <span class="icon">
+                            <ion-icon name="home-outline"></ion-icon>
+                        </span>
+                    <span class="title">Dashboard</span>
+                </a>
+            </li>
+
+
+            <!-- Changed: Help -> Bookings -->
+            <li class="active">
+                <a href="CustomerBookings.html">
+                        <span class="icon">
+                            <ion-icon name="calendar-outline"></ion-icon>
+                        </span>
+                    <span class="title">Bookings</span>
+                </a>
+            </li>
+
+
+            <!-- Added: Edit Profile -->
+            <li>
+                <a href="CustomerEditProfile.html">
+                        <span class="icon">
+                            <ion-icon name="create-outline"></ion-icon>
+                        </span>
+                    <span class="title">Edit Profile</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                        <span class="icon">
+                            <ion-icon name="log-out-outline"></ion-icon>
+                        </span>
+                    <span class="title">Sign Out</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========================= Main ==================== -->
+    <div class="main">
+        <div class="topbar">
+            <div class="toggle">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+
+            <div class="search">
+                <label>
+                    <input type="text" placeholder="Search here">
+                    <ion-icon name="search-outline"></ion-icon>
+                </label>
+            </div>
+
+            <div class="user">
+                <img src="assets/imgs/customer01.jpg" alt="">
+            </div>
+        </div>
+
+
+
+        <!-- ================ BOOKINGS ================= -->
+        <div class="customer-booking-section">
+            <h2 class="customer-booking-title">My Bookings</h2>
+            <div class="customer-booking-list">
+
+                <!-- Booking Card: Pending -->
+                <div class="customer-booking-card">
+                    <div class="customer-booking-car-header">
+                        <div class="customer-booking-car-name">
+                            <ion-icon name="car-sport-outline"></ion-icon>
+                            Toyota Camry 2022
+                        </div>
+                        <div class="customer-booking-car-amount">
+                            <ion-icon name="cash-outline"></ion-icon>
+                            GH₵ 55/day
+                        </div>
+                        <div class="customer-booking-status pending">
+                            <ion-icon name="time-outline"></ion-icon> Pending
+                        </div>
+                    </div>
+                    <div class="customer-booking-main-info">
+                        <div class="customer-booking-car-image">
+                            <img src="assets/imgs/22.jpg" alt="Toyota Camry 2022" />
+                        </div>
+                        <div class="customer-booking-times">
+                            <div>
+                                <ion-icon name="calendar-outline"></ion-icon>
+                                <span>Pick up: 12 Jul 2025, 09:00 AM</span>
+                            </div>
+                            <div>
+                                <ion-icon name="calendar-outline"></ion-icon>
+                                <span>Drop off: 14 Jul 2025, 07:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="customer-booking-locations">
+                            <ion-icon name="location-outline"></ion-icon>
+                            <span>Pick up: Our Office</span>
+                        </div>
+                    </div>
+                    <div class="customer-booking-car-details">
+                        <div><ion-icon name="people-outline"></ion-icon> 5 People</div>
+                        <div><ion-icon name="speedometer-outline"></ion-icon> 32,000 km</div>
+                        <div><ion-icon name="calendar-outline"></ion-icon> 2022</div>
+                        <div><ion-icon name="flash-outline"></ion-icon> Petrol</div>
+                        <div><ion-icon name="swap-horizontal-outline"></ion-icon> Automatic</div>
+                    </div>
+                    <div class="customer-messages">
+                        <div class="customer-note">
+                            <label><ion-icon name="document-text-outline"></ion-icon> My Note:</label>
+                            <textarea class="customer-note-text" readonly>Please call before pickup, I may be late.</textarea>
+                        </div>
+                        <div class="admin-note">
+                            <label><ion-icon name="chatbubbles-outline"></ion-icon> Admin Note:</label>
+                            <textarea class="admin-note-text" readonly></textarea>
+                        </div>
+                    </div>
+                    <div class="customer-booking-actions">
+                        <button class="customer-edit-btn">
+                            <ion-icon name="create-outline"></ion-icon> Edit
+                        </button>
+                        <button class="customer-cancel-btn">
+                            <ion-icon name="close-circle-outline"></ion-icon> Cancel
+                        </button>
+                        <button class="customer-delete-btn">
+                            <ion-icon name="trash-outline"></ion-icon> Delete
+                        </button>
+                    </div>
+                    <div class="customer-action-message"></div>
+                </div>
+
+                <!-- Booking Card: Approved (Edit disabled) -->
+                <div class="customer-booking-card">
+                    <div class="customer-booking-car-header">
+                        <div class="customer-booking-car-name">
+                            <ion-icon name="car-sport-outline"></ion-icon>
+                            Nissan Altima 2021
+                        </div>
+                        <div class="customer-booking-car-amount">
+                            <ion-icon name="cash-outline"></ion-icon>
+                            GH₵ 48/day
+                        </div>
+                        <div class="customer-booking-status approved">
+                            <ion-icon name="checkmark-circle-outline"></ion-icon> Approved
+                        </div>
+                    </div>
+                    <div class="customer-booking-main-info">
+                        <div class="customer-booking-car-image">
+                            <img src="assets/imgs/11.jpg" alt="Nissan Altima 2021" />
+                        </div>
+                        <div class="customer-booking-times">
+                            <div>
+                                <ion-icon name="calendar-outline"></ion-icon>
+                                <span>Pick up: 20 Jul 2025, 08:30 AM</span>
+                            </div>
+                            <div>
+                                <ion-icon name="calendar-outline"></ion-icon>
+                                <span>Drop off: 22 Jul 2025, 06:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="customer-booking-locations">
+                            <ion-icon name="location-outline"></ion-icon>
+                            <span>Pick up: Our Office</span>
+                        </div>
+                    </div>
+                    <div class="customer-booking-car-details">
+                        <div><ion-icon name="people-outline"></ion-icon> 5 People</div>
+                        <div><ion-icon name="speedometer-outline"></ion-icon> 44,000 km</div>
+                        <div><ion-icon name="calendar-outline"></ion-icon> 2021</div>
+                        <div><ion-icon name="flash-outline"></ion-icon> Petrol</div>
+                        <div><ion-icon name="swap-horizontal-outline"></ion-icon> Automatic</div>
+                    </div>
+                    <div class="customer-messages">
+                        <div class="customer-note">
+                            <label><ion-icon name="document-text-outline"></ion-icon> My Note:</label>
+                            <textarea class="customer-note-text" readonly>I'm coming from Cape Coast.</textarea>
+                        </div>
+                        <div class="admin-note">
+                            <label><ion-icon name="chatbubbles-outline"></ion-icon> Admin Note:</label>
+                            <textarea class="admin-note-text" readonly>See you by 8:30am!</textarea>
+                        </div>
+                    </div>
+                    <div class="customer-booking-actions">
+                        <button class="customer-edit-btn" disabled>
+                            <ion-icon name="create-outline"></ion-icon> Edit
+                        </button>
+                        <button class="customer-cancel-btn">
+                            <ion-icon name="close-circle-outline"></ion-icon> Cancel
+                        </button>
+                        <button class="customer-delete-btn">
+                            <ion-icon name="trash-outline"></ion-icon> Delete
+                        </button>
+                    </div>
+                    <div class="customer-action-message"></div>
+                </div>
+
+                <!-- Booking Card: Canceled -->
+                <div class="customer-booking-card">
+                    <div class="customer-booking-car-header">
+                        <div class="customer-booking-car-name">
+                            <ion-icon name="car-sport-outline"></ion-icon>
+                            Honda Civic 2020
+                        </div>
+                        <div class="customer-booking-car-amount">
+                            <ion-icon name="cash-outline"></ion-icon>
+                            GH₵ 42/day
+                        </div>
+                        <div class="customer-booking-status canceled">
+                            <ion-icon name="close-circle-outline"></ion-icon> Canceled
+                        </div>
+                    </div>
+                    <div class="customer-booking-main-info">
+                        <div class="customer-booking-car-image">
+                            <img src="assets/imgs/33.jpg" alt="Honda Civic 2020" />
+                        </div>
+                        <div class="customer-booking-times">
+                            <div>
+                                <ion-icon name="calendar-outline"></ion-icon>
+                                <span>Pick up: 5 Jul 2025, 10:00 AM</span>
+                            </div>
+                            <div>
+                                <ion-icon name="calendar-outline"></ion-icon>
+                                <span>Drop off: 7 Jul 2025, 06:00 PM</span>
+                            </div>
+                        </div>
+                        <div class="customer-booking-locations">
+                            <ion-icon name="location-outline"></ion-icon>
+                            <span>Pick up: Other Location (Osu, Accra)</span>
+                        </div>
+                    </div>
+                    <div class="customer-booking-car-details">
+                        <div><ion-icon name="people-outline"></ion-icon> 5 People</div>
+                        <div><ion-icon name="speedometer-outline"></ion-icon> 28,500 km</div>
+                        <div><ion-icon name="calendar-outline"></ion-icon> 2020</div>
+                        <div><ion-icon name="flash-outline"></ion-icon> Petrol</div>
+                        <div><ion-icon name="swap-horizontal-outline"></ion-icon> Automatic</div>
+                    </div>
+                    <div class="customer-messages">
+                        <div class="customer-note">
+                            <label><ion-icon name="document-text-outline"></ion-icon> My Note:</label>
+                            <textarea class="customer-note-text" readonly>Change of plans, please update if possible.</textarea>
+                        </div>
+                        <div class="admin-note">
+                            <label><ion-icon name="chatbubbles-outline"></ion-icon> Admin Note:</label>
+                            <textarea class="admin-note-text" readonly>Sorry, booking canceled as requested.</textarea>
+                        </div>
+                    </div>
+                    <div class="customer-booking-actions">
+                        <button class="customer-edit-btn">
+                            <ion-icon name="create-outline"></ion-icon> Edit
+                        </button>
+                        <button class="customer-cancel-btn" disabled>
+                            <ion-icon name="close-circle-outline"></ion-icon> Cancel
+                        </button>
+                        <button class="customer-delete-btn">
+                            <ion-icon name="trash-outline"></ion-icon> Delete
+                        </button>
+                    </div>
+                    <div class="customer-action-message"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Edit Booking Popup -->
+        <div class="customer-edit-popup-overlay" id="customerEditPopupOverlay">
+            <div class="customer-edit-popup-box">
+                <button class="customer-edit-popup-close" onclick="closeEditPopup()">&times;</button>
+                <div class="customer-edit-popup-title">Edit Booking</div>
+                <div class="customer-edit-popup-form">
+                    <label>Pick up Date &amp; Time</label>
+                    <input type="datetime-local" id="editPickupDateTime" />
+
+                    <label>Drop off Date &amp; Time</label>
+                    <input type="datetime-local" id="editDropoffDateTime" />
+
+                    <label>Pick up Location</label>
+                    <select id="editPickupLocation" onchange="handleEditLocationChange(this)">
+                        <option value="Our Office">Our Office</option>
+                        <option value="Other">Other Location</option>
+                    </select>
+                    <textarea id="editOtherLocation" class="customer-edit-popup-other-location" placeholder="Enter your pick up location..." style="display:none;"></textarea>
+
+                    <label>Your Note</label>
+                    <textarea id="editCustomerNote" placeholder="Add a note..."></textarea>
+                </div>
+                <button class="customer-edit-popup-submit" id="customerEditPopupSubmit">Save Changes</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+<!-- =========== Scripts =========  -->
+<script src="assets/js/main.js"></script>
+<script>// Helper to format datetime-local to readable string
+function formatDateTimeLocal(dt) {
+    if (!dt) return '';
+    const date = new Date(dt);
+    if (isNaN(date.getTime())) return '';
+    const year = date.getFullYear();
+    const month = date.toLocaleString('en-US', { month: 'short' });
+    const day = date.getDate();
+    let hour = date.getHours();
+    const mins = date.getMinutes().toString().padStart(2, '0');
+    const ampm = hour >= 12 ? 'PM' : 'AM';
+    hour = hour % 12;
+    if (hour === 0) hour = 12;
+    return `${day} ${month} ${year}, ${hour}:${mins} ${ampm}`;
+}
+
+// Edit popup logic
+let editingCard = null;
+function closeEditPopup() {
+    document.getElementById('customerEditPopupOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+    editingCard = null;
+}
+function handleEditLocationChange(select) {
+    const textarea = document.getElementById('editOtherLocation');
+    if (select.value === 'Other') {
+        textarea.style.display = 'block';
+    } else {
+        textarea.style.display = 'none';
+        textarea.value = '';
+    }
+}
+
+// Show edit popup and fill with booking info
+document.querySelectorAll('.customer-booking-card').forEach(function(card) {
+    const editBtn = card.querySelector('.customer-edit-btn');
+    const cancelBtn = card.querySelector('.customer-cancel-btn');
+    const deleteBtn = card.querySelector('.customer-delete-btn');
+    const messageDiv = card.querySelector('.customer-action-message');
+
+    // Only add event if not disabled
+    if (!editBtn.disabled) {
+        editBtn.addEventListener('click', function() {
+            editingCard = card;
+
+            // Fill popup fields from card
+            const pickupLine = card.querySelector('.customer-booking-times > div:nth-child(1) span').textContent.replace("Pick up: ", "");
+            const dropoffLine = card.querySelector('.customer-booking-times > div:nth-child(2) span').textContent.replace("Drop off: ", "");
+            const pickupLocText = card.querySelector('.customer-booking-locations span').textContent.replace('Pick up: ', '');
+            const noteText = card.querySelector('.customer-note-text').value;
+
+            // For datetime-local, convert to yyyy-MM-ddTHH:mm
+            function toInputFormat(str) {
+                // expects: 12 Jul 2025, 09:00 AM
+                const m = str.match(/(\d{1,2}) (\w{3}) (\d{4}), (\d{1,2}):(\d{2}) (\w{2})/);
+                if (!m) return '';
+                let [_, d, mon, y, h, min, ampm] = m;
+                const months = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+                let hour = parseInt(h,10);
+                if (ampm === 'PM' && hour !== 12) hour += 12;
+                if (ampm === 'AM' && hour === 12) hour = 0;
+                const date = new Date(y, months[mon], d, hour, min);
+                return date.toISOString().slice(0,16);
+            }
+
+            document.getElementById('editPickupDateTime').value = toInputFormat(pickupLine);
+            document.getElementById('editDropoffDateTime').value = toInputFormat(dropoffLine);
+
+            // Set location select and textarea
+            const pickupLocSel = document.getElementById('editPickupLocation');
+            const otherLocArea = document.getElementById('editOtherLocation');
+            if (/Other Location/.test(pickupLocText)) {
+                pickupLocSel.value = 'Other';
+                otherLocArea.style.display = 'block';
+                otherLocArea.value = pickupLocText.replace('Other Location (','').replace(')','');
+            } else {
+                pickupLocSel.value = 'Our Office';
+                otherLocArea.style.display = 'none';
+                otherLocArea.value = '';
+            }
+
+            document.getElementById('editCustomerNote').value = noteText;
+
+            document.getElementById('customerEditPopupOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    // Cancel
+    cancelBtn.addEventListener('click', function() {
+        cancelBtn.disabled = true;
+        cancelBtn.classList.add('booking-action-disabled');
+        editBtn.disabled = false;
+        editBtn.classList.remove('booking-action-disabled');
+        messageDiv.textContent = "Canceled successfully!";
+        messageDiv.className = "customer-action-message canceled";
+        setTimeout(() => { messageDiv.classList.add('visible'); }, 20);
+
+        // Update status in header
+        const statusDiv = card.querySelector('.customer-booking-status');
+        statusDiv.textContent = "";
+        const icon = document.createElement('ion-icon');
+        icon.setAttribute('name', 'close-circle-outline');
+        statusDiv.appendChild(icon);
+        statusDiv.append(" Canceled");
+        statusDiv.classList.remove('pending','approved');
+        statusDiv.classList.add('canceled');
+    });
+
+    // Delete
+    deleteBtn.addEventListener('click', function() {
+        card.remove();
+    });
+});
+
+// Save changes from popup
+document.getElementById('customerEditPopupSubmit').addEventListener('click', function() {
+    if (!editingCard) return;
+    // Get new values
+    const pickupDt = document.getElementById('editPickupDateTime').value;
+    const dropoffDt = document.getElementById('editDropoffDateTime').value;
+    const pickupLocSel = document.getElementById('editPickupLocation').value;
+    const otherLoc = document.getElementById('editOtherLocation').value.trim();
+    const noteText = document.getElementById('editCustomerNote').value.trim();
+
+    // Update in card
+    const pickupTimeSpan = editingCard.querySelector('.customer-booking-times > div:nth-child(1) span');
+    const dropoffTimeSpan = editingCard.querySelector('.customer-booking-times > div:nth-child(2) span');
+    pickupTimeSpan.textContent = "Pick up: " + formatDateTimeLocal(pickupDt);
+    dropoffTimeSpan.textContent = "Drop off: " + formatDateTimeLocal(dropoffDt);
+
+    const locSpan = editingCard.querySelector('.customer-booking-locations span');
+    if (pickupLocSel === "Other") {
+        locSpan.textContent = "Pick up: Other Location (" + otherLoc + ")";
+    } else {
+        locSpan.textContent = "Pick up: Our Office";
+    }
+
+    editingCard.querySelector('.customer-note-text').value = noteText;
+
+    // Show success message
+    const messageDiv = editingCard.querySelector('.customer-action-message');
+    messageDiv.textContent = "Booking updated successfully!";
+    messageDiv.className = "customer-action-message edited";
+    setTimeout(() => { messageDiv.classList.add('visible'); }, 20);
+    closeEditPopup();
+});
+
+// Close popup on overlay click
+document.getElementById('customerEditPopupOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeEditPopup();
+});</script>
+
+
+<!-- ====== ionicons ======= -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

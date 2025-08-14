@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Admin Dashboard | Korsat X Parmaga</title>
+    <!-- ======= Styles ====== -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .users-status-manager-v2 {
+            background: #ffe082;
+            color: #7b5e00;
+            border-radius: 12px;
+            padding: 2px 14px;
+            font-weight: 600;
+            font-size: .97em;
+            border: 1.5px solid #ffb300;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Place this just before </body> in your HTML file -->
+<div class="users-popup-overlay" id="users-popup-overlay">
+    <div class="users-popup-box">
+        <button class="users-popup-close" id="users-popup-close" aria-label="Close">&times;</button>
+        <div class="users-popup-title">Add New User</div>
+        <form class="users-popup-form" id="users-popup-form" autocomplete="off" enctype="multipart/form-data">
+            <div>
+                <label class="users-popup-label" for="user-name">Full Name</label>
+                <input class="users-popup-input" type="text" id="user-name" name="name" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-email">Email</label>
+                <input class="users-popup-input" type="email" id="user-email" name="email" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-phone">Phone</label>
+                <input class="users-popup-input" type="tel" id="user-phone" name="phone" required />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-password">Password</label>
+                <input class="users-popup-input" type="password" id="user-password" name="password" required autocomplete="new-password" />
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-type">User Type</label>
+                <select class="users-popup-select" id="user-type" name="type" required>
+                    <option value="User">User</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Manager">Manager</option>
+                </select>
+            </div>
+            <div>
+                <label class="users-popup-label" for="user-photo">Photo</label>
+                <input class="users-popup-input" type="file" id="user-photo" name="photo" accept="image/*" />
+            </div>
+            <button class="users-popup-submit" type="submit">Add User</button>
+        </form>
+    </div>
+</div>
+
+<!-- =============== Navigation ================ -->
+<div class="container">
+    <div class="navigation">
+        <ul>
+            <li>
+                <a href="" title="User-name">
+                    <span class="icon">
+                        <ion-icon name="person-outline"></ion-icon>
+                    </span>
+                    <span class="title" style="font-size: 1.5em;">Patrick Dwamena</span>
+                </a>
+            </li>
+            <li>
+                <a href="AdminDashboard.html">
+                    <span class="icon">
+                        <ion-icon name="home-outline"></ion-icon>
+                    </span>
+                    <span class="title">Dashboard</span>
+                </a>
+            </li>
+            <!-- Changed: Help -> Bookings -->
+            <li>
+                <a href="AdminBookings.html">
+                    <span class="icon">
+                        <ion-icon name="calendar-outline"></ion-icon>
+                    </span>
+                    <span class="title">Bookings</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="customers.html">
+                    <span class="icon">
+                        <ion-icon name="people-outline"></ion-icon>
+                    </span>
+                    <span class="title">Manage Users</span>
+                </a>
+            </li>
+            <!-- Changed: Password -> Manage Cars -->
+            <li>
+                <a href="ManageCars.html">
+                    <span class="icon">
+                        <ion-icon name="construct-outline"></ion-icon>
+                    </span>
+                    <span class="title">Manage Cars</span>
+                </a>
+            </li>
+            <!-- Added: Edit Profile -->
+            <li>
+                <a href="AdminEditProfile.html">
+                    <span class="icon">
+                        <ion-icon name="create-outline"></ion-icon>
+                    </span>
+                    <span class="title">Edit Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="login.html">
+                    <span class="icon">
+                        <ion-icon name="log-out-outline"></ion-icon>
+                    </span>
+                    <span class="title">Sign Out</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- ========================= Main ==================== -->
+    <div class="main">
+        <div class="topbar">
+            <div class="toggle">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+            <div class="search">
+                <label>
+                    <input type="text" placeholder="Search here">
+                    <ion-icon name="search-outline"></ion-icon>
+                </label>
+            </div>
+            <div class="user">
+                <img src="assets/imgs/customer01.jpg" alt="">
+            </div>
+        </div>
+
+        <!-- ================ Customer ================= -->
+        <div class="users-list-section-v2">
+            <h2 class="users-list-title-v2">Customers</h2>
+            <div class="users-list-controls-v2">
+                <div class="users-search-v2">
+                    <span class="users-search-icon-v2">
+                        <ion-icon name="search-outline"></ion-icon>
+                    </span>
+                    <input type="text" class="users-search-input-v2" placeholder="Search users" />
+                    <button class="users-search-btn-v2"><ion-icon name="search-outline"></ion-icon></button>
+                </div>
+                <div class="users-filter-v2">
+                    <select class="users-filter-select-v2">
+                        <option>All</option>
+                        <option>Users</option>
+                        <option>Admins</option>
+                        <option>Managers</option>
+                        <option>Suspended</option>
+                    </select>
+                </div>
+                <button class="users-new-btn-v2"><ion-icon name="person-add-outline"></ion-icon> New User</button>
+            </div>
+            <div class="users-list-table-wrapper-v2">
+                <table class="users-list-table-v2">
+                    <thead>
+                    <tr>
+                        <th><input type="checkbox" /></th>
+                        <th>NAME</th>
+                        <th>PHONE</th>
+                        <th>DATE CREATED</th>
+                        <th>USER TYPE</th>
+                        <th>ACTION</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- User Row 1 -->
+                    <tr>
+                        <td><input type="checkbox" /></td>
+                        <td>
+                            <div class="users-user-flex-v2">
+                                <img class="users-user-avatar-v2" src="assets/imgs/customer01.jpg" alt="Roy Fendley" />
+                                <div>
+                                    <div class="users-user-name-v2">Roy Fendley</div>
+                                    <div class="users-user-email-v2">example@themesberg.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>+1234567890</td>
+                        <td>22 Jun 2025</td>
+                        <td>
+                            <span class="users-status-v2 users-status-active-v2">User</span>
+                        </td>
+                        <td>
+                            <div class="users-actions-v2">
+                                <button class="users-action-menu-v2" data-row="1" onclick="toggleActionsMenu(event, 1)">
+                                    <ion-icon name="ellipsis-horizontal-outline"></ion-icon>
+                                </button>
+                                <div class="users-action-dropdown-v2" id="users-action-dropdown-1">
+                                    <button onclick="changeUserRole(event, 1, 'User')">
+                                        <ion-icon name="person-outline"></ion-icon> User
+                                    </button>
+                                    <button onclick="changeUserRole(event, 1, 'Admin')">
+                                        <ion-icon name="shield-checkmark-outline"></ion-icon> Admin
+                                    </button>
+                                    <button onclick="changeUserRole(event, 1, 'Manager')">
+                                        <ion-icon name="briefcase-outline"></ion-icon> Manager
+                                    </button>
+                                    <hr />
+                                    <button onclick="viewDetails(event, 1)">
+                                        <ion-icon name="eye-outline"></ion-icon> View Details
+                                    </button>
+                                    <button class="users-action-suspend-v2" onclick="suspendUser(event, 1)">
+                                        <ion-icon name="person-remove-outline"></ion-icon> Suspend
+                                    </button>
+                                </div>
+                                <button class="users-action-delete-v2" onclick="deleteUser(event, 1)">
+                                    <ion-icon name="close-circle-outline"></ion-icon>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- User Row 2 -->
+                    <tr>
+                        <td><input type="checkbox" /></td>
+                        <td>
+                            <div class="users-user-flex-v2">
+                                <img class="users-user-avatar-v2" src="assets/imgs/customer02.jpg" alt="Bonnie Green" />
+                                <div>
+                                    <div class="users-user-name-v2">Bonnie Green</div>
+                                    <div class="users-user-email-v2">example@themesberg.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>+1987654321</td>
+                        <td>20 Jun 2025</td>
+                        <td>
+                            <span class="users-status-v2 users-status-admin-v2">Admin</span>
+                        </td>
+                        <td>
+                            <div class="users-actions-v2">
+                                <button class="users-action-menu-v2" data-row="2" onclick="toggleActionsMenu(event, 2)">
+                                    <ion-icon name="ellipsis-horizontal-outline"></ion-icon>
+                                </button>
+                                <div class="users-action-dropdown-v2" id="users-action-dropdown-2">
+                                    <button onclick="changeUserRole(event, 2, 'User')">
+                                        <ion-icon name="person-outline"></ion-icon> User
+                                    </button>
+                                    <button onclick="changeUserRole(event, 2, 'Admin')">
+                                        <ion-icon name="shield-checkmark-outline"></ion-icon> Admin
+                                    </button>
+                                    <button onclick="changeUserRole(event, 2, 'Manager')">
+                                        <ion-icon name="briefcase-outline"></ion-icon> Manager
+                                    </button>
+                                    <hr />
+                                    <button onclick="viewDetails(event, 2)">
+                                        <ion-icon name="eye-outline"></ion-icon> View Details
+                                    </button>
+                                    <button class="users-action-suspend-v2" onclick="suspendUser(event, 2)">
+                                        <ion-icon name="person-remove-outline"></ion-icon> Suspend
+                                    </button>
+                                </div>
+                                <button class="users-action-delete-v2" onclick="deleteUser(event, 2)">
+                                    <ion-icon name="close-circle-outline"></ion-icon>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- User Row 3 (initials avatar) -->
+                    <tr>
+                        <td><input type="checkbox" /></td>
+                        <td>
+                            <div class="users-user-flex-v2">
+                                <span class="users-user-initials-v2">SA</span>
+                                <div>
+                                    <div class="users-user-name-v2">Scott Anderson</div>
+                                    <div class="users-user-email-v2">example@themesberg.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>+1239988776</td>
+                        <td>20 Jun 2025</td>
+                        <td>
+                            <span class="users-status-v2 users-status-active-v2">User</span>
+                        </td>
+                        <td>
+                            <div class="users-actions-v2">
+                                <button class="users-action-menu-v2" data-row="3" onclick="toggleActionsMenu(event, 3)">
+                                    <ion-icon name="ellipsis-horizontal-outline"></ion-icon>
+                                </button>
+                                <div class="users-action-dropdown-v2" id="users-action-dropdown-3">
+                                    <button onclick="changeUserRole(event, 3, 'User')">
+                                        <ion-icon name="person-outline"></ion-icon> User
+                                    </button>
+                                    <button onclick="changeUserRole(event, 3, 'Admin')">
+                                        <ion-icon name="shield-checkmark-outline"></ion-icon> Admin
+                                    </button>
+                                    <button onclick="changeUserRole(event, 3, 'Manager')">
+                                        <ion-icon name="briefcase-outline"></ion-icon> Manager
+                                    </button>
+                                    <hr />
+                                    <button onclick="viewDetails(event, 3)">
+                                        <ion-icon name="eye-outline"></ion-icon> View Details
+                                    </button>
+                                    <button class="users-action-suspend-v2" onclick="suspendUser(event, 3)">
+                                        <ion-icon name="person-remove-outline"></ion-icon> Suspend
+                                    </button>
+                                </div>
+                                <button class="users-action-delete-v2" onclick="deleteUser(event, 3)">
+                                    <ion-icon name="close-circle-outline"></ion-icon>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- User Row 4 -->
+                    <tr>
+                        <td><input type="checkbox" /></td>
+                        <td>
+                            <div class="users-user-flex-v2">
+                                <img class="users-user-avatar-v2" src="assets/imgs/customer03.jpg" alt="George Driskell" />
+                                <div>
+                                    <div class="users-user-name-v2">George Driskell</div>
+                                    <div class="users-user-email-v2">example@themesberg.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>+1122334455</td>
+                        <td>17 Jun 2025</td>
+                        <td>
+                            <span class="users-status-v2 users-status-suspended-v2">Suspended</span>
+                        </td>
+                        <td>
+                            <div class="users-actions-v2">
+                                <button class="users-action-menu-v2" data-row="4" onclick="toggleActionsMenu(event, 4)">
+                                    <ion-icon name="ellipsis-horizontal-outline"></ion-icon>
+                                </button>
+                                <div class="users-action-dropdown-v2" id="users-action-dropdown-4">
+                                    <button onclick="changeUserRole(event, 4, 'User')">
+                                        <ion-icon name="person-outline"></ion-icon> User
+                                    </button>
+                                    <button onclick="changeUserRole(event, 4, 'Admin')">
+                                        <ion-icon name="shield-checkmark-outline"></ion-icon> Admin
+                                    </button>
+                                    <button onclick="changeUserRole(event, 4, 'Manager')">
+                                        <ion-icon name="briefcase-outline"></ion-icon> Manager
+                                    </button>
+                                    <hr />
+                                    <button onclick="viewDetails(event, 4)">
+                                        <ion-icon name="eye-outline"></ion-icon> View Details
+                                    </button>
+                                    <button class="users-action-suspend-v2" onclick="suspendUser(event, 4)">
+                                        <ion-icon name="person-remove-outline"></ion-icon> Suspend
+                                    </button>
+                                </div>
+                                <button class="users-action-delete-v2" onclick="deleteUser(event, 4)">
+                                    <ion-icon name="close-circle-outline"></ion-icon>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Manager Row -->
+                    <tr>
+                        <td><input type="checkbox" /></td>
+                        <td>
+                            <div class="users-user-flex-v2">
+                                <img class="users-user-avatar-v2" src="assets/imgs/customer04.jpg" alt="Jane Smith" />
+                                <div>
+                                    <div class="users-user-name-v2">Jane Smith</div>
+                                    <div class="users-user-email-v2">jane@themesberg.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>+1555123456</td>
+                        <td>15 Jun 2025</td>
+                        <td>
+                            <span class="users-status-v2 users-status-manager-v2">Manager</span>
+                        </td>
+                        <td>
+                            <div class="users-actions-v2">
+                                <button class="users-action-menu-v2" data-row="5" onclick="toggleActionsMenu(event, 5)">
+                                    <ion-icon name="ellipsis-horizontal-outline"></ion-icon>
+                                </button>
+                                <div class="users-action-dropdown-v2" id="users-action-dropdown-5">
+                                    <button onclick="changeUserRole(event, 5, 'User')">
+                                        <ion-icon name="person-outline"></ion-icon> User
+                                    </button>
+                                    <button onclick="changeUserRole(event, 5, 'Admin')">
+                                        <ion-icon name="shield-checkmark-outline"></ion-icon> Admin
+                                    </button>
+                                    <button onclick="changeUserRole(event, 5, 'Manager')">
+                                        <ion-icon name="briefcase-outline"></ion-icon> Manager
+                                    </button>
+                                    <hr />
+                                    <button onclick="viewDetails(event, 5)">
+                                        <ion-icon name="eye-outline"></ion-icon> View Details
+                                    </button>
+                                    <button class="users-action-suspend-v2" onclick="suspendUser(event, 5)">
+                                        <ion-icon name="person-remove-outline"></ion-icon> Suspend
+                                    </button>
+                                </div>
+                                <button class="users-action-delete-v2" onclick="deleteUser(event, 5)">
+                                    <ion-icon name="close-circle-outline"></ion-icon>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="users-pagination-v2">
+                    <button class="users-pagination-btn-v2 users-pagination-prev-v2">Previous</button>
+                    <button class="users-pagination-btn-v2 users-pagination-active-v2">1</button>
+                    <button class="users-pagination-btn-v2">2</button>
+                    <button class="users-pagination-btn-v2">3</button>
+                    <button class="users-pagination-btn-v2">4</button>
+                    <button class="users-pagination-btn-v2">5</button>
+                    <button class="users-pagination-btn-v2 users-pagination-next-v2">Next</button>
+                    <span class="users-pagination-count-v2">Showing 5 out of 25 entries</span>
+                </div>
+            </div>
+
+            <!-- Place this after your user table, before </body> -->
+            <div class="user-details-popup-overlay" id="user-details-popup-overlay">
+                <div class="user-details-popup-box">
+                    <button class="user-details-popup-close" id="user-details-popup-close" aria-label="Close">&times;</button>
+                    <div class="user-details-popup-title">User Details</div>
+                    <img class="user-details-popup-avatar" src="assets/imgs/customer01.jpg" alt="User Photo" />
+                    <!-- Initials avatar will be inserted after the img if no photo -->
+                    <div class="user-details-popup-field">
+                        <div class="user-details-popup-label"><ion-icon name="person-outline"></ion-icon> Name:</div>
+                        <div class="user-details-popup-value" id="user-details-name"></div>
+                    </div>
+                    <div class="user-details-popup-field">
+                        <div class="user-details-popup-label"><ion-icon name="mail-outline"></ion-icon> Email:</div>
+                        <div class="user-details-popup-value" id="user-details-email"></div>
+                    </div>
+                    <div class="user-details-popup-field">
+                        <div class="user-details-popup-label"><ion-icon name="call-outline"></ion-icon> Phone:</div>
+                        <div class="user-details-popup-value" id="user-details-phone"></div>
+                    </div>
+                    <div class="user-details-popup-field">
+                        <div class="user-details-popup-label"><ion-icon name="calendar-outline"></ion-icon> Date of Birth:</div>
+                        <div class="user-details-popup-value" id="user-details-dob"></div>
+                    </div>
+                    <div class="user-details-popup-field">
+                        <div class="user-details-popup-label"><ion-icon name="calendar-number-outline"></ion-icon> Registered:</div>
+                        <div class="user-details-popup-value" id="user-details-registered"></div>
+                    </div>
+                    <div class="user-details-popup-field">
+                        <div class="user-details-popup-label"><ion-icon name="id-card-outline"></ion-icon> User ID:</div>
+                        <div class="user-details-popup-value" id="user-details-id"></div>
+                    </div>
+                    <div class="user-details-popup-field">
+                        <div class="user-details-popup-label"><ion-icon name="transgender-outline"></ion-icon> Gender:</div>
+                        <div class="user-details-popup-value" id="user-details-gender"></div>
+                    </div>
+                    <div class="user-details-popup-label" style="margin-top:15px;">
+                        <ion-icon name="document-text-outline"></ion-icon> About:
+                    </div>
+                    <div class="user-details-popup-about" id="user-details-about"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =========== Scripts =========  -->
+<script src="assets/js/main.js"></script>
+<!-- ... (Everything ELSE stays the same above this point) ... -->
+
+<script>
+    let users = [
+        {
+            id: 1,
+            name: "Roy Fendley",
+            email: "example@themesberg.com",
+            phone: "+1234567890",
+            dob: "1990-05-10",
+            registered: "2025-06-22",
+            type: "User",
+            gender: "Male",
+            about: "I love road trips and classic cars.",
+            photo: "assets/imgs/customer01.jpg"
+        },
+        {
+            id: 2,
+            name: "Bonnie Green",
+            email: "example@themesberg.com",
+            phone: "+1987654321",
+            dob: "1988-11-28",
+            registered: "2025-06-20",
+            type: "Admin",
+            gender: "Female",
+            about: "Fleet manager and car enthusiast.",
+            photo: "assets/imgs/customer02.jpg"
+        },
+        {
+            id: 3,
+            name: "Scott Anderson",
+            email: "example@themesberg.com",
+            phone: "+1239988776",
+            dob: "1994-08-24",
+            registered: "2025-06-20",
+            type: "User",
+            gender: "Male",
+            about: "Just a regular user.",
+            photo: ""
+        },
+        {
+            id: 4,
+            name: "George Driskell",
+            email: "example@themesberg.com",
+            phone: "+1122334455",
+            dob: "1982-03-15",
+            registered: "2025-06-17",
+            type: "Suspended",
+            gender: "Male",
+            about: "Temporarily suspended user.",
+            photo: "assets/imgs/customer03.jpg"
+        },
+        {
+            id: 5,
+            name: "Jane Smith",
+            email: "jane@themesberg.com",
+            phone: "+1555123456",
+            dob: "1992-02-18",
+            registered: "2025-06-15",
+            type: "Manager",
+            gender: "Female",
+            about: "Operations manager for the team.",
+            photo: "assets/imgs/customer04.jpg"
+        }
+    ];
+
+    // Helper to get badge class for user type
+    function getUserStatusClass(type) {
+        if (type === "Admin") return "users-status-admin-v2";
+        if (type === "User") return "users-status-active-v2";
+        if (type === "Suspended") return "users-status-suspended-v2";
+        if (type === "Manager") return "users-status-manager-v2";
+        return "";
+    }
+
+    // Re-render table with optional filter
+    function renderUserTable(filter = "All") {
+        const tbody = document.querySelector('.users-list-table-v2 tbody');
+        tbody.innerHTML = users
+            .filter(u =>
+                filter === "All" ||
+                (filter === "Users" && u.type === "User") ||
+                (filter === "Admins" && u.type === "Admin") ||
+                (filter === "Managers" && u.type === "Manager") ||
+                (filter === "Suspended" && u.type === "Suspended")
+            )
+            .map(u => `
+        <tr>
+            <td><input type="checkbox" /></td>
+            <td>
+                <div class="users-user-flex-v2">
+                    ${
+                u.photo
+                    ? `<img class="users-user-avatar-v2" src="${u.photo}" alt="${u.name}" />`
+                    : `<span class="users-user-initials-v2">${u.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase()}</span>`
+            }
+                    <div>
+                        <div class="users-user-name-v2">${u.name}</div>
+                        <div class="users-user-email-v2">${u.email}</div>
+                    </div>
+                </div>
+            </td>
+            <td>${u.phone}</td>
+            <td>${new Date(u.registered).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric'})}</td>
+            <td>
+                <span class="users-status-v2 ${getUserStatusClass(u.type)}">${u.type}</span>
+            </td>
+            <td>
+                <div class="users-actions-v2">
+                    <button class="users-action-menu-v2" data-row="${u.id}" onclick="toggleActionsMenu(event, ${u.id})">
+                        <ion-icon name="ellipsis-horizontal-outline"></ion-icon>
+                    </button>
+                    <div class="users-action-dropdown-v2" id="users-action-dropdown-${u.id}">
+                        <button onclick="changeUserRole(event, ${u.id}, 'User')">
+                            <ion-icon name="person-outline"></ion-icon> User
+                        </button>
+                        <button onclick="changeUserRole(event, ${u.id}, 'Admin')">
+                            <ion-icon name="shield-checkmark-outline"></ion-icon> Admin
+                        </button>
+                        <button onclick="changeUserRole(event, ${u.id}, 'Manager')">
+                            <ion-icon name="briefcase-outline"></ion-icon> Manager
+                        </button>
+                        <hr />
+                        <button onclick="viewDetails(event, ${u.id})">
+                            <ion-icon name="eye-outline"></ion-icon> View Details
+                        </button>
+                        <button class="users-action-suspend-v2" onclick="suspendUser(event, ${u.id})">
+                            <ion-icon name="person-remove-outline"></ion-icon> Suspend
+                        </button>
+                    </div>
+                    <button class="users-action-delete-v2" onclick="deleteUser(event, ${u.id})">
+                        <ion-icon name="close-circle-outline"></ion-icon>
+                    </button>
+                </div>
+            </td>
+        </tr>
+        `).join('');
+    }
+
+    // Change user role
+    function changeUserRole(event, userId, newRole) {
+        event.preventDefault();
+        users = users.map(u => u.id === userId ? { ...u, type: newRole } : u);
+        // get selected filter so we keep it after rerender
+        const filter = document.querySelector('.users-filter-select-v2').value;
+        renderUserTable(filter);
+    }
+
+    // Filter select event
+    document.addEventListener('DOMContentLoaded', function() {
+        renderUserTable();
+
+        document.querySelector('.users-filter-select-v2').addEventListener('change', function() {
+            renderUserTable(this.value);
+        });
+    });
+
+    // The rest of your popup/details code should remain the same,
+    // except now viewDetails can use the global users array.
+    function viewDetails(event, userId) {
+        event.preventDefault();
+        const user = users.find(u => u.id === userId);
+        if (!user) return;
+        document.querySelector('.user-details-popup-title').textContent = user.name + " Details";
+        const avatarEl = document.querySelector('.user-details-popup-avatar');
+        if (user.photo && user.photo.length > 0) {
+            avatarEl.src = user.photo;
+            avatarEl.style.display = "";
+            if (avatarEl.nextElementSibling && avatarEl.nextElementSibling.classList.contains('user-details-initials-avatar')) {
+                avatarEl.nextElementSibling.style.display = "none";
+            }
+        } else {
+            avatarEl.style.display = "none";
+            let initials = user.name.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+            let initialsEl = document.querySelector('.user-details-initials-avatar');
+            if (!initialsEl) {
+                initialsEl = document.createElement('span');
+                initialsEl.className = 'user-details-initials-avatar';
+                avatarEl.parentElement.insertBefore(initialsEl, avatarEl.nextSibling);
+            }
+            initialsEl.textContent = initials;
+            initialsEl.style.display = "flex";
+            initialsEl.style.width = avatarEl.width + "px";
+            initialsEl.style.height = avatarEl.height + "px";
+            initialsEl.style.borderRadius = "50%";
+            initialsEl.style.alignItems = "center";
+            initialsEl.style.justifyContent = "center";
+            initialsEl.style.background = "#e5e8ef";
+            initialsEl.style.color = "#2a59e6";
+            initialsEl.style.fontSize = "1.6em";
+            initialsEl.style.marginBottom = "12px";
+            initialsEl.style.fontWeight = "700";
+            initialsEl.style.boxShadow = "0 2px 8px rgba(16,30,54,0.10)";
+            initialsEl.style.border = "2.5px solid #56cdf3";
+        }
+        document.getElementById('user-details-name').textContent = user.name;
+        document.getElementById('user-details-email').textContent = user.email;
+        document.getElementById('user-details-phone').textContent = user.phone;
+        document.getElementById('user-details-dob').textContent = user.dob;
+        document.getElementById('user-details-registered').textContent = user.registered;
+        document.getElementById('user-details-id').textContent = user.id;
+        document.getElementById('user-details-gender').textContent = user.gender;
+        document.getElementById('user-details-about').textContent = user.about;
+        document.getElementById('user-details-popup-overlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    document.addEventListener('DOMContentLoaded', function(){
+        document.getElementById('user-details-popup-close').addEventListener('click', function(){
+            document.getElementById('user-details-popup-overlay').classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        document.getElementById('user-details-popup-overlay').addEventListener('click', function(e){
+            if(e.target === this) {
+                this.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    });
+</script>
+<!-- ... (Everything ELSE stays the same below this point) ... -->
+
+<!-- ====== ionicons ======= -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

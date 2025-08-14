@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="https://unpkg.com/ionicons@7.2.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.2.2/dist/ionicons/ionicons.js"></script>
+    <title>Responsive Admin Dashboard | Korsat X Parmaga</title>
+    <!-- ======= Styles ====== -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<section>
+<div class="reservation-page-container">
+    <div class="reservation-car-info">
+        <div class="reservation-car-main-photo">
+            <img src="assets/imgs/22.jpg" alt="Toyota Camry 2022" />
+        </div>
+        <div class="reservation-car-gallery">
+            <img src="assets/imgs/11.jpg" alt="Gallery 1" />
+            <img src="assets/imgs/33.jpg" alt="Gallery 2" />
+            <img src="assets/imgs/11.jpg" alt="Gallery 4" />
+        </div>
+        <div class="reservation-car-content">
+            <h2 class="reservation-car-title">
+                <ion-icon name="car-sport-outline"></ion-icon>
+                Toyota Camry 2022
+            </h2>
+            <div class="reservation-car-details">
+                <div><ion-icon name="cash-outline"></ion-icon> <span>$55/day</span></div>
+                <div><ion-icon name="people-outline"></ion-icon> <span>5 People</span></div>
+                <div><ion-icon name="speedometer-outline"></ion-icon> <span>32,000 km</span></div>
+                <div><ion-icon name="calendar-outline"></ion-icon> <span>2022</span></div>
+                <div><ion-icon name="flash-outline"></ion-icon> <span>Petrol</span></div>
+                <div><ion-icon name="swap-horizontal-outline"></ion-icon> <span>Automatic</span></div>
+            </div>
+            <div class="reservation-car-description">
+                <ion-icon name="document-text-outline"></ion-icon>
+                <span>
+          The Toyota Camry 2022 is a comfortable, fuel-efficient sedan ideal for city and highway driving.
+          Enjoy advanced safety features, spacious interior, and premium sound. Perfect for family trips or business travel.
+        </span>
+            </div>
+        </div>
+    </div>
+    <div class="reservation-form-container">
+        <form class="reservation-form" id="reservationForm">
+            <h3>
+                <ion-icon name="calendar-outline"></ion-icon>
+                Reserve This Car
+            </h3>
+            <div class="reservation-input-group">
+                <label for="pickupDate">
+                    <ion-icon name="arrow-up-circle-outline"></ion-icon>
+                    Pick up Date &amp; Time
+                </label>
+                <input type="datetime-local" id="pickupDate" required>
+            </div>
+            <div class="reservation-input-group">
+                <label for="dropoffDate">
+                    <ion-icon name="arrow-down-circle-outline"></ion-icon>
+                    Drop off Date &amp; Time
+                </label>
+                <input type="datetime-local" id="dropoffDate" required>
+            </div>
+            <div class="reservation-input-group">
+                <label for="pickupLocation">
+                    <ion-icon name="location-outline"></ion-icon>
+                    Pick up Location
+                </label>
+                <select id="pickupLocation" onchange="handlePickupLocation(this)">
+                    <option value="Our Office">Our Office</option>
+                    <option value="Other">Other Location</option>
+                </select>
+            </div>
+            <div class="reservation-input-group" id="otherLocationGroup" style="display:none;">
+                <label for="otherLocation">
+                    <ion-icon name="location-outline"></ion-icon>
+                    Enter Pick up Location
+                </label>
+                <textarea id="otherLocation" placeholder="Type your preferred pick up location..."></textarea>
+            </div>
+            <div class="reservation-input-group">
+                <label for="customerNote">
+                    <ion-icon name="chatbubbles-outline"></ion-icon>
+                    Note (optional)
+                </label>
+                <textarea id="customerNote" placeholder="Add any note for us..."></textarea>
+            </div>
+            <button type="submit" class="reservation-book-btn">
+                <ion-icon name="checkmark-circle-outline"></ion-icon> Book Now
+            </button>
+            <div class="reservation-success-message" id="reservationSuccessMessage"></div>
+        </form>
+    </div>
+</div>
+</section>
+
+<script src="assets/js/main.js"></script>
+<script>function handlePickupLocation(select) {
+    const otherGroup = document.getElementById('otherLocationGroup');
+    if (select.value === 'Other') {
+        otherGroup.style.display = 'block';
+        document.getElementById('otherLocation').required = true;
+    } else {
+        otherGroup.style.display = 'none';
+        document.getElementById('otherLocation').required = false;
+    }
+}
+
+// Gallery swap main photo on click
+document.querySelectorAll('.reservation-car-gallery img').forEach(function(img) {
+    img.addEventListener('click', function() {
+        const mainImg = document.querySelector('.reservation-car-main-photo img');
+        const tmp = mainImg.src;
+        mainImg.src = img.src;
+        img.src = tmp;
+    });
+});
+
+// Reservation form booking
+document.getElementById('reservationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Optionally validate more
+    const pickup = document.getElementById('pickupDate').value;
+    const dropoff = document.getElementById('dropoffDate').value;
+    const pickupLocation = document.getElementById('pickupLocation').value;
+    const otherLocation = document.getElementById('otherLocation').value;
+    const note = document.getElementById('customerNote').value;
+
+    // Simulate success
+    const msg = document.getElementById('reservationSuccessMessage');
+    msg.textContent = "Reservation successful! We'll contact you soon.";
+    msg.classList.add('show');
+
+    // Optionally clear form or prevent repeat booking
+    setTimeout(() => {
+        msg.classList.remove('show');
+        // this.reset(); // Uncomment if you want to clear the form after success
+    }, 2800);
+});</script>
+
+<!-- ====== ionicons ======= -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
